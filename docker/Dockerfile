@@ -1,6 +1,7 @@
-FROM python:3.11.11
+FROM python:3.14-slim-trixie
 
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
     nano
 
 # Conditionally trust the custom DataHub *Dev/Test-only* Certificate Authority (CA) for iRODS-SSL-connections
